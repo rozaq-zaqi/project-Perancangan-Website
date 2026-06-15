@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae | Landing Page</title>
+    <!-- Google Fonts untuk font yang modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-color: #2563eb; /* Biru Profesional */
+            --secondary-color: #1e40af;
+            --text-dark: #1f2937;
+            --text-light: #4b5563;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- LAYOUT UTAMA --- */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .cv-grid {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+
+        /* --- UTILITY CARDS --- */
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 25px;
+        }
+
+        h2.section-title {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- SIDEBAR (KIRI) --- */
+        .sidebar .profile-card {
+            text-align: center;
+        }
+
+        .sidebar .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--border-color);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--text-light);
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden; /* Tambahan Baru */
+        }
+
+        /* Tambahan Baru untuk mengatur foto */
+        .sidebar .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .sidebar .subtitle {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .contact-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .contact-list li i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-list a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-list a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Skills Tags */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: #eff6ff;
+            color: var(--primary-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .skill-tag.soft {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        /* --- MAIN CONTENT (KANAN) --- */
+        .summary-text {
+            color: var(--text-light);
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        /* Timeline (Education & Experience) */
+        .timeline {
+            position: relative;
+            border-left: 2px solid var(--border-color);
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: var(--white);
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            left: -28px;
+            top: 5px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .timeline-company {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .timeline-desc {
+            color: var(--text-light);
+            font-size: 0.925rem;
+            margin-top: 8px;
+            padding-left: 15px;
+        }
+
+        /* List Sertifikasi */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cert-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cert-item i {
+            color: #eab308; /* Warna Emas */
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .cert-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .cert-issuer {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="cv-grid">
+            
+            <!-- ================= SIDEBAR (KIRI) ================= -->
+            <aside class="sidebar">
+                <!-- Kontak & Data Diri -->
+                <div class="card profile-card">
+                    <!-- Placeholder Foto (Bisa diganti tag <img>) -->
+                    <div class="avatar">
+                        <img src="foto-profile.png" alt="Foto Profil">
+                    </div>
+                    <h1>Muhammad Miftachul Rozaq</h1>
+                    <div class="subtitle">Programmer</div>
+                    
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:rozaqzaqi66@gmail.com">rozaqzaqi66@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:+6288221084725">+6288221084725</a>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-linkedin"></i>
+                            <a href="https://linkedin.com/in/muhammad-miftachul-rozaq" target="_blank">linkedin.com/in/muhammad-miftachul-rozaq</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Semarang, Indonesia</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Keahlian (Skills) -->
+                <div class="card">
+                    <h2 class="section-title"><i class="fa-solid fa-sliders"></i> Keahlian</h2>
+                    
+                    <h3 style="font-size: 0.9rem; margin-bottom: 10px; color: var(--text-dark);">Hard Skills</h3>
+                    <div class="skills-container" style="margin-bottom: 20px;">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">HTML & CSS</span>
+                        <span class="skill-tag">SQL / Database</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">Data Analysis</span>
+                    </div>
+
+                    <h3 style="font-size: 0.9rem; margin-bottom: 10px; color: var(--text-dark);">Soft Skills</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag soft">Analisis Masalah</span>
+                        <span class="skill-tag soft">Kerja Tim</span>
+                        <span class="skill-tag soft">Komunikasi</span>
+                        <span class="skill-tag soft">Manajemen Waktu</span>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ================= MAIN CONTENT (KANAN) ================= -->
+            <main class="main-content">
+                
+                <!-- Ringkasan Profesional -->
+                <section class="card">
+                    <h2 class="section-title"><i class="fa-solid fa-user-tie"></i> Ringkasan Profesional</h2>
+                    <p class="summary-text">
+                        Saya adalah seorang mahasiswa yang berdedikasi tinggi di bidang teknologi informasi dengan fokus pada pengembangan perangkat lunak dan analisis data. Memiliki latar belakang akademis yang kuat dalam logika matematika dan sistem basis data, serta berpengalaman dalam membangun proyek berbasis kecerdasan buatan sederhana. Berkomitmen untuk membawa solusi inovatif dan efisien dalam lingkungan kerja profesional maupun akademis.
+                    </p>
+                </section>
+
+                <!-- Pengalaman Kerja / Organisasi -->
+                <section class="card">
+                    <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Pengalaman Kerja & Organisasi</h2>
+                    <div class="timeline">
+                        
+                        <!-- Pengalaman 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div>
+                                    <div class="timeline-title">Asisten Laboratorium Komputer</div>
+                                    <div class="timeline-company">Universitas Diponegoro</div>
+                                </div>
+                                <div class="timeline-date">Sep 2025 - Sekarang</div>
+                            </div>
+                            <ul class="timeline-desc">
+                                <li>Membimbing lebih dari 50 mahasiswa dalam praktikum mata kuliah Sistem Digital dan Basis Data.</li>
+                                <li>Membantu dosen dalam menilai tugas mingguan dan ujian praktikum mahasiswa.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Pengalaman 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div>
+                                    <div class="timeline-title">Ketua Pelaksana Program Pengabdian Masyarakat</div>
+                                    <div class="timeline-company">Komunitas Pemuda Peduli</div>
+                                </div>
+                                <div class="timeline-date">Okt 2025 - Nov 2025</div>
+                            </div>
+                            <ul class="timeline-desc">
+                                <li>Memimpin pemetaan program distribusi logistik makanan dan kunjungan edukatif ke panti asuhan lokal.</li>
+                                <li>Mengkoordinasikan tim yang terdiri dari 15 orang dan berhasil mengelola dana bakti sosial secara transparan.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Riwayat Pendidikan -->
+                <section class="card">
+                    <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Riwayat Pendidikan</h2>
+                    <div class="timeline">
+                        
+                        <!-- Pendidikan 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div>
+                                    <div class="timeline-title">S1 - Teknik Informatika</div>
+                                    <div class="timeline-company">Universitas Semarang</div>
+                                </div>
+                                <div class="timeline-date">2025 - Sekarang</div>
+                            </div>
+                            <ul class="timeline-desc" style="list-style: none; padding-left: 0;">
+                                <li><strong>IPK:</strong> 3.85 / 4.00</li>
+                                <li><strong>Pencapaian:</strong> Lolos pendanaan proposal Program Kreativitas Mahasiswa Bidang Pengabdian Kepada Masyarakat (PKM-PM) tahun 2026.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Sertifikasi & Pelatihan -->
+                <section class="card">
+                    <h2 class="section-title"><i class="fa-solid fa-award"></i> Sertifikasi & Pelatihan</h2>
+                    <ul class="cert-list">
+                        
+                        <li class="cert-item">
+                            <i class="fa-solid fa-ribbon"></i>
+                            <div>
+                                <div class="cert-name">Python for Data Science and AI Professional</div>
+                                <div class="cert-issuer">Coursera / IBM • 2025</div>
+                            </div>
+                        </li>
+
+                        <li class="cert-item">
+                            <i class="fa-solid fa-ribbon"></i>
+                            <div>
+                                <div class="cert-name">Belajar Dasar Pemrograman Web (HTML & CSS)</div>
+                                <div class="cert-issuer">Dicoding Indonesia • 2026</div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Muhammad Miftachul Rozaq . Dibuat dengan format ATS-Friendly & Responsif.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
